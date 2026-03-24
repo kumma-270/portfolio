@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maël Lago — Portfolio BTS SIO SISR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0C0B09;
+  --bg2:     #141210;
+  --bg3:     #1C1916;
+  --bg4:     #221F1A;
+  --border:  rgba(255,180,60,0.10);
+  --border2: rgba(255,180,60,0.22);
+  --accent:  #F97316;
+  --accent2: #FBBF24;
+  --glow:    rgba(249,115,22,0.18);
+  --glow2:   rgba(249,115,22,0.06);
+  --text:    #F5F0E8;
+  --muted:   #9A9082;
+  --faint:   #4A453E;
+  --mono:    'JetBrains Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --body:    'Manrope', sans-serif;
+  --r:       12px;
+  --r2:      18px;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); min-height: 100vh; display: flex; flex-direction: column; }
+.layout { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 272px; flex-shrink: 0;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 50; overflow: hidden;
+}
+.sidebar-top { padding: 34px 26px 26px; border-bottom: 1px solid var(--border); }
+.avatar {
+  width: 66px; height: 66px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 22px; font-weight: 800;
+  color: #0C0B09; margin-bottom: 16px;
+}
+.sidebar-name { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.sidebar-role { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.04em; line-height: 1.6; }
+.sidebar-status { display: flex; align-items: center; gap: 7px; margin-top: 13px; font-size: 12px; color: var(--muted); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.sidebar-nav { flex: 1; padding: 18px 14px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; border-radius: 10px;
+  cursor: pointer; transition: all 0.15s;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  border: 1px solid transparent; text-decoration: none;
+}
+.nav-item:hover { color: var(--text); background: var(--bg3); }
+.nav-item.active { color: var(--accent); background: var(--glow2); border-color: var(--border); }
+.nav-icon { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+.nav-num { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--faint); }
+
+.sidebar-bottom { padding: 16px 18px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.social-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s; text-decoration: none; color: var(--muted);
+}
+.social-btn:hover { border-color: var(--border2); color: var(--accent); }
+.social-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+
+/* ─── MAIN ─── */
+.main { margin-left: 272px; flex: 1; min-height: 100vh; }
+.section { display: none; min-height: 100vh; padding: 52px 50px 80px; max-width: 860px; }
+.section.active { display: block; animation: fadeIn 0.28s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── TYPO ─── */
+.eyebrow {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content:''; display:inline-block; width:18px; height:1px; background:var(--accent); }
+.page-title { font-family: var(--display); font-size: clamp(2rem,4vw,2.9rem); font-weight: 800; color: var(--text); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 8px; }
+.page-sub { font-size: 15px; color: var(--muted); line-height: 1.75; max-width: 520px; margin-bottom: 2.8rem; font-weight: 300; }
+
+/* ─── HOME ─── */
+#home { display:none; flex-direction:column; justify-content:center; }
+#home.active { display:flex; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glow2); border: 1px solid var(--border);
+  border-radius: 100px; padding: 5px 14px;
+  font-family: var(--mono); font-size: 11px; color: var(--accent);
+  letter-spacing: 0.06em; margin-bottom: 2rem; width: fit-content;
+}
+.hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: block; }
+.hero-title { font-family: var(--display); font-size: clamp(2.6rem,5vw,4.2rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; color: var(--text); margin-bottom: 1.4rem; }
+.hero-title em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-desc { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 480px; margin-bottom: 2.2rem; font-weight: 300; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.btn { font-family: var(--display); font-size: 13px; font-weight: 700; padding: 11px 22px; border-radius: 10px; border: none; cursor: pointer; transition: all 0.15s; letter-spacing: 0.02em; }
+.btn-fill { background: var(--accent); color: #0C0B09; }
+.btn-fill:hover { background: #e06000; }
+.btn-outline { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--border2); color: var(--text); }
+
+/* Contacts rapides accueil */
+.hero-contacts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2.5rem; }
+.hero-contact-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.hero-contact-row svg { width: 14px; height: 14px; stroke: var(--accent); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+.hero-contact-row a { color: var(--muted); text-decoration: none; }
+.hero-contact-row a:hover { color: var(--accent); }
+
+.hero-divider { height: 1px; background: var(--border); margin-bottom: 2.5rem; }
+.hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+.stat-num { font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--text); line-height: 1; }
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--faint); margin-top: 5px; }
+
+/* Accès rapide sections */
+.quick-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 10px; margin-bottom: 2.5rem; }
+.quick-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2);
+  padding: 16px 18px; cursor: pointer; transition: all 0.15s; text-decoration: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.quick-card:hover { border-color: var(--border2); background: var(--bg3); transform: translateY(-2px); }
+.quick-card-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--glow); display: flex; align-items: center; justify-content: center; }
+.quick-card-icon svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.7; }
+.quick-card-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.quick-card-hint { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+
+/* ─── CARDS GENERIQUES ─── */
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 22px 24px; transition: border-color 0.15s, background 0.15s; }
+.card:hover { border-color: var(--border2); background: var(--bg3); }
+.card-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media(max-width:680px){.about-grid{grid-template-columns:1fr}}
+.list-items { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.list-items li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.list-items li::before { content: '▸'; color: var(--accent); font-size: 10px; }
+
+/* Chips contact */
+.contact-chips { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+.chip { display: flex; align-items: center; gap: 14px; padding: 13px 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); transition: border-color 0.15s; }
+.chip:hover { border-color: var(--border2); }
+.chip-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--glow); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.chip-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+.chip-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); margin-bottom: 2px; }
+.chip-value { font-size: 14px; color: var(--text); }
+.chip-value a { color: var(--text); text-decoration: none; }
+.chip-value a:hover { color: var(--accent); }
+
+/* ─── PROJETS ─── */
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.proj-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 22px; transition: all 0.2s; }
+.proj-card:hover { background: var(--bg3); border-color: var(--border2); transform: translateY(-3px); }
+.proj-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.proj-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--glow); border: 1px solid rgba(249,115,22,.2); display: flex; align-items: center; justify-content: center; }
+.proj-icon svg { width: 19px; height: 19px; stroke: var(--accent); fill: none; stroke-width: 1.6; }
+.proj-num { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+.proj-title { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.proj-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 10px; background: var(--bg4); border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; color: var(--muted); }
+
+/* ─── STAGES ─── */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before { content:''; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:linear-gradient(to bottom,var(--accent),transparent); }
+.tl-item { position: relative; margin-bottom: 22px; }
+.tl-item::before { content:''; position:absolute; left:-34px; top:8px; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px var(--glow); border:2px solid var(--bg); }
+.stage-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px 22px; transition: border-color 0.15s; }
+.stage-card:hover { border-color: var(--border2); }
+.stage-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.stage-title { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--text); }
+.stage-company { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-top: 4px; }
+.stage-date { font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--bg4); border: 1px solid var(--border); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.stage-missions { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.stage-missions li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.stage-missions li::before { content:'→'; color: var(--accent); font-family: var(--mono); font-size: 11px; margin-top: 1px; flex-shrink: 0; }
+
+/* ─── COMPÉTENCES ─── */
+.skills-blocks { display: flex; flex-direction: column; gap: 14px; }
+.skill-block { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; }
+.skill-block-head { display: flex; align-items: center; gap: 13px; padding: 15px 20px; border-bottom: 1px solid var(--border); background: var(--bg3); }
+.skill-block-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--glow); border: 1px solid rgba(249,115,22,.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.skill-block-icon svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.7; }
+.skill-block-title { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--text); }
+.skill-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--border); gap: 14px; transition: background 0.1s; }
+.skill-row:last-child { border-bottom: none; }
+.skill-row:hover { background: var(--bg3); }
+.skill-name { font-size: 13px; color: var(--muted); flex: 1; }
+.badge { font-family: var(--mono); font-size: 10px; padding: 3px 11px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.04em; }
+.badge-ok  { background: rgba(34,197,94,.1);  color: #4ADE80; border: 1px solid rgba(34,197,94,.2); }
+.badge-wip { background: rgba(249,115,22,.12); color: var(--accent); border: 1px solid rgba(249,115,22,.25); }
+
+/* ─── CONTACT ─── */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 13px; }
+.contact-big { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px 22px; display: flex; flex-direction: column; gap: 13px; transition: all 0.15s; }
+.contact-big:hover { border-color: var(--border2); background: var(--bg3); }
+.contact-big-icon { width: 44px; height: 44px; border-radius: 11px; background: var(--glow); border: 1px solid rgba(249,115,22,.2); display: flex; align-items: center; justify-content: center; }
+.contact-big-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.6; }
+.contact-big-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.contact-big-value { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--text); word-break: break-all; }
+.contact-big-value a { color: var(--text); text-decoration: none; }
+.contact-big-value a:hover { color: var(--accent); }
+.contact-big-hint { font-size: 12px; color: var(--faint); }
+
+/* ─── MOBILE ─── */
+@media(max-width:820px){
+  .sidebar { width:100%; height:56px; flex-direction:row; align-items:center; bottom:auto; border-right:none; border-bottom:1px solid var(--border); padding:0 12px; }
+  .sidebar-top,.sidebar-bottom { display:none; }
+  .sidebar-nav { flex-direction:row; padding:0; gap:2px; overflow-x:auto; }
+  .nav-item { padding:8px 11px; font-size:12px; }
+  .nav-num { display:none; }
+  .main { margin-left:0; margin-top:56px; }
+  .section { padding:28px 18px 60px; }
+  .about-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="avatar">ML</div>
+    <div class="sidebar-name">Maël Lago</div>
+    <div class="sidebar-role">BTS SIO — SISR<br/>Systèmes &amp; Réseaux</div>
+    <div class="sidebar-status"><span class="dot"></span>Disponible pour un stage</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" href="#" onclick="go('home');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      Accueil
+    </a>
+    <a class="nav-item" href="#" onclick="go('about');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+      À propos
+    </a>
+    <a class="nav-item" href="#" onclick="go('projects');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      Projets<span class="nav-num">06</span>
+    </a>
+    <a class="nav-item" href="#" onclick="go('stages');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></span>
+      Stages
+    </a>
+    <a class="nav-item" href="#" onclick="go('skills');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      Compétences
+    </a>
+    <a class="nav-item" href="#" onclick="go('contact');return false;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+      Contact
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a class="social-btn" href="mailto:lago.mael.sio@gmail.com" title="Email">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a class="social-btn" href="https://linkedin.com/in/votre-profil" target="_blank" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a class="social-btn" href="tel:+33615062462" title="Téléphone">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    </a>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+<!-- ── ACCUEIL ── -->
+<section class="section" id="home">
+  <div class="hero-badge"><span></span>BTS SIO — Option SISR</div>
+  <h1 class="hero-title">Maël Lago<br/><em>Systèmes &amp; Réseaux</em></h1>
+  <p class="hero-desc">Passionné par l'infrastructure informatique, la virtualisation et la cybersécurité. Je configure, sécurise et supervise des environnements réseau complexes.</p>
+
+  <!-- CTA -->
+  <div class="hero-cta">
+    <button class="btn btn-fill"    onclick="go('projects')">Voir mes projets</button>
+    <button class="btn btn-outline" onclick="go('contact')">Me contacter</button>
+  </div>
+
+  <!-- Contacts rapides -->
+  <div class="hero-contacts">
+    <div class="hero-contact-row">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <a href="mailto:lago.mael.sio@gmail.com">lago.mael.sio@gmail.com</a>
+    </div>
+    <div class="hero-contact-row">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <a href="tel:+33615062462">06.15.06.24.62</a>
+    </div>
+    <div class="hero-contact-row">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <a href="https://linkedin.com/in/votre-profil" target="_blank">linkedin.com/in/votre-profil</a>
+    </div>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <!-- Accès rapide aux sections -->
+  <div class="quick-nav">
+    <a class="quick-card" href="#" onclick="go('about');return false;">
+      <div class="quick-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div class="quick-card-label">À propos</div>
+      <div class="quick-card-hint">Parcours &amp; objectifs</div>
+    </a>
+    <a class="quick-card" href="#" onclick="go('projects');return false;">
+      <div class="quick-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <div class="quick-card-label">Projets</div>
+      <div class="quick-card-hint">6 réalisations</div>
+    </a>
+    <a class="quick-card" href="#" onclick="go('stages');return false;">
+      <div class="quick-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <div class="quick-card-label">Stages</div>
+      <div class="quick-card-hint">Expériences pro</div>
+    </a>
+    <a class="quick-card" href="#" onclick="go('skills');return false;">
+      <div class="quick-card-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="quick-card-label">Compétences</div>
+      <div class="quick-card-hint">BTS SIO SISR</div>
+    </a>
+  </div>
+
+  <!-- Stats -->
+  <div class="hero-stats">
+    <div><div class="stat-num">6<span>+</span></div><div class="stat-label">Projets réalisés</div></div>
+    <div><div class="stat-num">2<span>ans</span></div><div class="stat-label">Formation BTS SIO</div></div>
+    <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Technologies maîtrisées</div></div>
+  </div>
+</section>
+
+<!-- ── À PROPOS ── -->
+<section class="section" id="about">
+  <div class="eyebrow">01 — Qui suis-je ?</div>
+  <h2 class="page-title">À propos de moi</h2>
+  <p class="page-sub">Étudiant en BTS SIO option SISR, passionné par les systèmes, les réseaux et la cybersécurité.</p>
+
+  <div class="about-grid">
+    <div class="card">
+      <div class="card-label">Mon parcours</div>
+      <p>En formation BTS SIO option SISR, j'ai développé des compétences solides en administration Windows Server et Linux, en virtualisation sur VirtualBox et en sécurité réseau à travers des projets techniques concrets réalisés tout au long de ma formation.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Mes intérêts</div>
+      <ul class="list-items">
+        <li>Administration Windows Server &amp; Linux</li>
+        <li>Sécurité réseau et cybersécurité</li>
+        <li>Virtualisation (VirtualBox)</li>
+        <li>Supervision et monitoring réseau</li>
+        <li>Configuration Cisco et VLAN</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-label">Objectifs professionnels</div>
+    <p>Je souhaite évoluer vers un poste d'administrateur systèmes et réseaux ou de technicien cybersécurité. Mon objectif est de contribuer à la sécurisation et à l'optimisation des infrastructures informatiques au sein d'une entreprise, en continuant à me former sur les dernières technologies du domaine.</p>
+  </div>
+
+  <div class="card-label" style="margin-bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);">Mes coordonnées</div>
+  <div class="contact-chips">
+    <div class="chip">
+      <div class="chip-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div><div class="chip-label">Email</div><div class="chip-value"><a href="mailto:lago.mael.sio@gmail.com">lago.mael.sio@gmail.com</a></div></div>
+    </div>
+    <div class="chip">
+      <div class="chip-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <div><div class="chip-label">Téléphone</div><div class="chip-value"><a href="tel:+33615062462">06.15.06.24.62</a></div></div>
+    </div>
+    <div class="chip">
+      <div class="chip-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div><div class="chip-label">LinkedIn</div><div class="chip-value"><a href="https://linkedin.com/in/votre-profil" target="_blank">linkedin.com/in/votre-profil</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETS ── -->
+<section class="section" id="projects">
+  <div class="eyebrow">02 — Réalisations</div>
+  <h2 class="page-title">Mes projets</h2>
+  <p class="page-sub">6 projets techniques réalisés durant ma formation BTS SIO SISR.</p>
+
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <span class="proj-num">01</span>
+      </div>
+      <div class="proj-title">Configuration Serveurs</div>
+      <p class="proj-desc">Installation et configuration de serveurs Windows Server 2019 et Linux (Debian, Ubuntu) sur VirtualBox.</p>
+      <div class="tags"><span class="tag">VirtualBox</span><span class="tag">Windows Server 2019</span><span class="tag">Debian</span><span class="tag">Ubuntu</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <span class="proj-num">02</span>
+      </div>
+      <div class="proj-title">Active Directory &amp; GPO</div>
+      <p class="proj-desc">Mise en place d'un domaine Active Directory et configuration des Stratégies de Groupe (GPO) pour la gestion centralisée des utilisateurs.</p>
+      <div class="tags"><span class="tag">Active Directory</span><span class="tag">GPO</span><span class="tag">Windows Server</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <span class="proj-num">03</span>
+      </div>
+      <div class="proj-title">Sécurité Réseau</div>
+      <p class="proj-desc">Configuration d'un firewall avec pfSense pour sécuriser le trafic réseau et mise en place d'un système RAID 5 pour la redondance des données.</p>
+      <div class="tags"><span class="tag">pfSense</span><span class="tag">Firewall</span><span class="tag">RAID 5</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+        <span class="proj-num">04</span>
+      </div>
+      <div class="proj-title">Réseaux Cisco</div>
+      <p class="proj-desc">Configuration de switchs, création de VLAN et mise en place du routage inter-VLAN avec Cisco Packet Tracer.</p>
+      <div class="tags"><span class="tag">Cisco</span><span class="tag">VLAN</span><span class="tag">Packet Tracer</span><span class="tag">Routage</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <span class="proj-num">05</span>
+      </div>
+      <div class="proj-title">Supervision Réseau</div>
+      <p class="proj-desc">Mise en place d'un système de supervision avec Centreon pour le monitoring en temps réel de l'infrastructure réseau.</p>
+      <div class="tags"><span class="tag">Centreon</span><span class="tag">Monitoring</span><span class="tag">SNMP</span></div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <span class="proj-num">06</span>
+      </div>
+      <div class="proj-title">Développement &amp; BDD</div>
+      <p class="proj-desc">Création de scripts Python pour l'automatisation de tâches et gestion de bases de données relationnelles en SQL.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Automatisation</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STAGES ── -->
+<section class="section" id="stages">
+  <div class="eyebrow">03 — Expériences</div>
+  <h2 class="page-title">Mes stages</h2>
+  <p class="page-sub">Expériences professionnelles acquises en entreprise durant ma formation BTS SIO.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="stage-card">
+        <div class="stage-top">
+          <div>
+            <div class="stage-title">Intitulé du poste</div>
+            <div class="stage-company">Nom de l'entreprise</div>
+          </div>
+          <div class="stage-date">Mois AAAA — Mois AAAA</div>
+        </div>
+        <ul class="stage-missions">
+          <li>Mission 1 — à compléter avec votre expérience</li>
+          <li>Mission 2 — à compléter avec votre expérience</li>
+          <li>Mission 3 — à compléter avec votre expérience</li>
+          <li>Mission 4 — à compléter avec votre expérience</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="stage-card">
+        <div class="stage-top">
+          <div>
+            <div class="stage-title">Intitulé du poste</div>
+            <div class="stage-company">Nom de l'entreprise</div>
+          </div>
+          <div class="stage-date">Mois AAAA — Mois AAAA</div>
+        </div>
+        <ul class="stage-missions">
+          <li>Mission 1 — à compléter avec votre expérience</li>
+          <li>Mission 2 — à compléter avec votre expérience</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── COMPÉTENCES ── -->
+<section class="section" id="skills">
+  <div class="eyebrow">04 — Savoir-faire</div>
+  <h2 class="page-title">Mes compétences</h2>
+  <p class="page-sub">Compétences acquises dans le cadre du BTS SIO option SISR.</p>
+
+  <div class="skills-blocks">
+
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <div class="skill-block-title">Gérer le patrimoine informatique</div>
+      </div>
+      <div class="skill-row"><span class="skill-name">Recenser et identifier les ressources numériques</span><span class="badge badge-ok">Acquis</span></div>
+      <div class="skill-row"><span class="skill-name">Exploiter les normes et standards adoptés</span><span class="badge badge-ok">Acquis</span></div>
+      <div class="skill-row"><span class="skill-name">Gérer les sauvegardes</span><span class="badge badge-ok">Acquis</span></div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="skill-block-title">Garantir la sécurité des données</div>
+      </div>
+      <div class="skill-row"><span class="skill-name">Gérer les identités et les accès</span><span class="badge badge-ok">Acquis</span></div>
+      <div class="skill-row"><span class="skill-name">Détecter les vulnérabilités</span><span class="badge badge-ok">Acquis</span></div>
+      <div class="skill-row"><span class="skill-name">Appliquer les correctifs de sécurité</span><span class="badge badge-wip">En cours</span></div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+        <div class="skill-block-title">Cybersécurité des infrastructures réseau</div>
+      </div>
+      <div class="skill-row"><span class="skill-name">Sécurisation des systèmes et réseaux</span><span class="badge badge-wip">En cours</span></div>
+      <div class="skill-row"><span class="skill-name">Configuration firewall et filtrage réseau</span><span class="badge badge-ok">Acquis</span></div>
+      <div class="skill-row"><span class="skill-name">Supervision et détection d'incidents</span><span class="badge badge-ok">Acquis</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <div class="eyebrow">05 — Restons en contact</div>
+  <h2 class="page-title">Me contacter</h2>
+  <p class="page-sub">Vous souhaitez me proposer un stage ou simplement échanger ? N'hésitez pas à me joindre.</p>
+
+  <div class="contact-grid">
+
+    <div class="contact-big">
+      <div class="contact-big-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div>
+        <div class="contact-big-label">Adresse e-mail</div>
+        <div class="contact-big-value"><a href="mailto:lago.mael.sio@gmail.com">lago.mael.sio@gmail.com</a></div>
+      </div>
+      <div class="contact-big-hint">Réponse sous 24–48h</div>
+    </div>
+
+    <div class="contact-big">
+      <div class="contact-big-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+      <div>
+        <div class="contact-big-label">Téléphone</div>
+        <div class="contact-big-value"><a href="tel:+33615062462">06.15.06.24.62</a></div>
+      </div>
+      <div class="contact-big-hint">Appel ou SMS</div>
+    </div>
+
+    <div class="contact-big">
+      <div class="contact-big-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+      <div>
+        <div class="contact-big-label">LinkedIn</div>
+        <div class="contact-big-value"><a href="https://linkedin.com/in/votre-profil" target="_blank">linkedin.com/in/votre-profil</a></div>
+      </div>
+      <div class="contact-big-hint">Profil professionnel</div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const order = ['home','about','projects','stages','skills','contact'];
+  const items = document.querySelectorAll('.nav-item');
+  const i = order.indexOf(id);
+  if (i > -1 && items[i]) items[i].classList.add('active');
+  window.scrollTo({ top: 0 });
+}
+</script>
+</body>
+</html>
